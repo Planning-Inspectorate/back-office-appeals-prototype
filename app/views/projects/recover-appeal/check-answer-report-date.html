@@ -1,0 +1,67 @@
+{% extends "layouts/PINS.html" %}
+
+{% set pageName="Report sent date" %}
+
+{% block content %}
+
+{% set months = [
+  "",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December"
+] %}
+
+{% set monthNumber = data['report-sent-date-month'] | int %}
+
+{% set reportSentDate =
+  data['report-sent-date-day'] + " " +
+  months[monthNumber] + " " +
+  data['report-sent-date-year']
+%}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-xl">Appeal 1234567 - recover appeal</span>
+    
+      <h1 class="govuk-heading-l">Check details and update the date</h1>
+
+      {{ govukSummaryList({
+        classes: "govuk-!-margin-bottom-6",
+        rows: [
+          {
+            key: {
+              text: "Report sent date"
+            },
+            value: {
+              text: reportSentDate
+            },
+            actions: {
+              items: [
+                {
+                  href: "/projects/recover-appeal/report-date",
+                  text: "Change",
+                  visuallyHiddenText: "report sent date"
+                }
+              ]
+            }
+          }
+         ]
+      }) }}   
+
+{{ govukButton({
+      text: "Update date",
+      href: "/projects/recover-appeal/case-details"
+}) }}
+
+</div>
+</div>
+{% endblock %}

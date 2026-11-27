@@ -9,18 +9,29 @@
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-        {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
-        
-        {% if data.appealRecovered == 'yes' %}
+    {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+    
+    {% if data['report-sent-date-day'] %}
+    
+    {% call govukNotificationBanner({
+        type: "success"
+    }) %}
+       <h3 class="govuk-notification-banner__heading">
+         Report sent date updated
+       </h3>
+    {% endcall %}
 
-        {% call govukNotificationBanner({
-           type: "success"
-         }) %}
-            <h3 class="govuk-notification-banner__heading">
-                 Appeal recovered
-            </h3>
-        {% endcall %}
-        {% endif %}
+    {% elif data.appealRecovered == 'yes' %}
+
+    {% call govukNotificationBanner({
+       type: "success"
+    }) %}
+       <h3 class="govuk-notification-banner__heading">
+         Appeal recovered
+       </h3>
+    {% endcall %}
+  
+    {% endif %}
 
         {% set html %}
         <p class="govuk-notification-banner__heading">
@@ -49,7 +60,6 @@
       }) }}
   
       {% endif %}
-
 
       {{ govukTag({
         text: "Site visit ready to set up", 

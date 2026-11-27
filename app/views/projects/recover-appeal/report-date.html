@@ -1,0 +1,41 @@
+{% extends "layouts/PINS.html" %}
+
+{% set pageName="Report sent date" %}
+
+{% block content %}
+
+{% set reportSentDate = 
+  data['report-sent-date-day'] + " " +
+  data['report-sent-date-month'] + " " +
+  data['report-sent-date-year']
+%}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-xl">Appeal 1234567 - recover appeal</span>
+
+    <form action="/projects/recover-appeal/check-answer-report-date" method="post">
+
+{{ govukDateInput({
+  id: "report-sent-date",
+  namePrefix: "report-sent-date",
+  fieldset: {
+    legend: {
+      text: "When was the report sent to Planning casework unit?",
+      isPageHeading: true,
+      classes: "govuk-fieldset__legend--l"
+    }
+  },
+  hint: {
+    text: "For example, 27 3 2024"
+   } 
+  }) }}
+
+  {{ govukButton({
+      text: "Continue"
+  }) }}
+
+ </form>
+</div>
+</div>
+{% endblock %}

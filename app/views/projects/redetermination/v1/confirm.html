@@ -1,0 +1,30 @@
+{% extends "layouts/bo.html" %}
+
+{% set title = "Are you sure you want to redetermine the appeal decision?" %}
+{% set pageName = title %}
+
+{% set back = true %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">Appeal {{appeal.id or 1234567}} </span>
+      <h1 class="govuk-heading-l">{{title}}</h1>
+
+      <p>The case will be re-labelled as redetermination. The decision date will be removed.The original decision letter will be unpublished and renamed as 'Quashed'.</p>
+
+      <form method="post">
+       {% from "govuk/components/button/macro.njk" import govukButton %}
+
+<div class="govuk-button-group">
+  {{ govukButton({
+    text: "Continue"
+  }) }}
+
+  <a class="govuk-link" href="/projects/redetermination/v1/case-details">Cancel</a>
+</div>
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

@@ -134,6 +134,11 @@
       classes:'govuk-tag--grey'
     }) }}
 
+ {% elseif caseStatus === "redetermination" %}
+    {{ govukTag({
+      text: "Redetermination",
+      classes:'govuk-tag--green'
+    }) }}
   {% endif %}
 
 {% endmacro %}

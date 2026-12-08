@@ -1,0 +1,179 @@
+{% extends "layouts/PINS-post-mvp.html" %}
+
+{% set title = "Case history" %}
+{% set pageName = title + ' - Planning Inspectorate'%}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <!--	<span class="govuk-caption-l">Appeal 2110166</span> -->
+      <span class="govuk-caption-l">Appeal 2114328</span>
+    	<h1 class="govuk-heading-l">
+        {{ title }}
+      </h1>
+
+     
+
+
+    </div>
+
+    <div class="govuk-grid-column-full">
+
+      {{ govukTable({
+        caption: "Case history notes",
+        captionClasses: "govuk-table__caption--m govuk-visually-hidden",
+        firstCellIsHeader: false,
+        head: [
+          {
+            text: "Date and time",
+            classes: "govuk-!-width-one-quarter"
+          },
+          {
+            text: "Details"
+          },
+          {
+            text: "User"
+          }
+        ],
+        rows: [
+        [
+            {
+              text: 1 | daysAgo + ' 12:17'
+            },
+            {
+              html: "The case has progressed to " + caseStatus (caseStatus = 'redetermination')
+            },
+            {
+              text: "caseteamofficer@planninginspectorate.gov.uk"
+            }
+          ],
+          [
+            {
+              text: 3 | daysAgo + ' 16:38'
+            },
+            {
+              html: "The case has progressed to " + caseStatus (caseStatus = 'statements')
+            },
+            {
+              text: "caseteamofficer@planninginspectorate.gov.uk"
+            }
+          ],
+          [
+            {
+              text: 37 | daysAgo + ' 16:42'
+            },
+            {
+              html: "LPA questionnaire updated"
+            },
+            {
+              text: "caseteamofficer@planninginspectorate.gov.uk"
+            }
+          ],
+          [
+            {
+              text: 37 | daysAgo + ' 16:37'
+            },
+            {
+              html: "Document <a href='#' class='govuk-link'>0123456-policy.pdf</a> uploaded (version 1)"
+            },
+            {
+              text: "caseteamofficer@planninginspectorate.gov.uk"
+            }
+          ],
+          [
+            {
+              text: 37 | daysAgo + ' 16:33'
+            },
+            {
+              html: "Document <a href='#' class='govuk-link'>0123456-policy.pdf</a> uploaded (version 1)"
+            },
+            {
+              text: "caseteamofficer@planninginspectorate.gov.uk"
+            }
+          ],
+          [
+            {
+              text: 37 | daysAgo + ' 13:16'
+            },
+            {
+              html: "The LPA questionnaire was received"
+            },
+            {
+              text: "planningteam@barnet.gov.uk"
+            }
+          ],
+          [
+            {
+              text: 41 | daysAgo + ' 09:32'
+            },
+            {
+              html: "The case has progressed to " + caseStatus (caseStatus = 'questionnaire')
+            },
+            {
+              text: "caseteamofficer@planninginspectorate.gov.uk"
+            }
+          ],
+          [
+            {
+              text: 44 | daysAgo + ' 17:52'
+            },
+            {
+              html: "The case has progressed to " + caseStatus (caseStatus = 'ready')
+            },
+            {
+              text: "caseteamofficer@planninginspectorate.gov.uk"
+            }
+          ],
+          [
+            {
+              text: 44 | daysAgo + ' 17:48'
+            },
+            {
+              html: "The case timeline was created"
+            },
+            {
+              text: "caseteamofficer@planninginspectorate.gov.uk"
+            }
+          ],
+          [
+            {
+              text: 44 | daysAgo + ' 13:16'
+            },
+            {
+              html: "The case has progressed to " + caseStatus (caseStatus = 'validation')
+            },
+            {
+              text: "caseteamofficer@planninginspectorate.gov.uk"
+            }
+          ],
+          [
+            {
+              text: 44 | daysAgo + ' 10:02'
+            },
+            {
+              html: "The case officer caseteamofficer@planninginspectorate.gov.uk was added to the team"
+            },
+            {
+              text: "caseteamofficer@planninginspectorate.gov.uk"
+            }
+          ],
+          [
+            {
+              text: 45 | daysAgo + ' 11:22'
+            },
+            {
+              html: "The appellant case was received"
+            },
+            {
+              text: "Appeal a planning decision service"
+            }
+          ]
+
+        ]
+      }) }}
+
+    </div>
+  </div>
+{% endblock %}

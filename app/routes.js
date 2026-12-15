@@ -16,7 +16,7 @@ const { isLeadAppeal, isChildAppeal } = require('../app/helpers/linked-appeals')
 const flash = require('connect-flash')
 router.use(flash())
 
-router.all('*', (req, res, next) => {
+router.all('/{*splat}', (req, res, next) => {
   res.locals.referrer = req.query.referrer
   res.locals.path = req.path
   res.locals.protocol = req.protocol
@@ -26,7 +26,7 @@ router.all('*', (req, res, next) => {
   next()
 })
 
-router.use('/main/appeals/:appealId*', (req, res, next) => {
+router.use('/main/appeals/:appealId{/*splat}', (req, res, next) => {
   let appeal = req.session.data.appeals.find(appeal => appeal.id == req.params.appealId)
   if(appeal) {
 		appeal.isLeadAppeal = isLeadAppeal(appeal.id, req.session.data.linkedAppeals)
